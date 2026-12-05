@@ -1,25 +1,46 @@
 ---
 name: bryan-for-pxv
-description: Workspace boundaries, live Google Drive source-of-truth workflows, and technical conventions for the Bryan for PXV campaign project. Use whenever working on Bryan for PXV campaign management tooling, web content, research automation, or candidate persona alignment.
+description: Workspace boundaries, live Google Drive source-of-truth workflows, Synchro persona synthesis, and technical conventions for the Bryan for PXV campaign project. Use whenever working on Bryan for PXV campaign documents (such as refining the Philosophy doc), campaign management tooling, web content, research automation, or candidate persona alignment.
 ---
-# Bryan for PXV — Project & Technical Workflow Skill
+# Bryan for PXV — Project, Persona & Technical Workflow Skill
 
-## 1. Strict Separation of Concerns (Three-Pillar Workspace)
+## 1. Three-Pillar Architecture & Information Flow
 
-1. **Google Drive (`PHX Borough Council/` pinned folder in `<project_resources>`) — Canonical Content Source of Truth**
+```
+bryan-emmanuel/Synchro (Upstream Persona, Principles & Heuristics)
+        │  informs & refines (without coupling repos)
+        ▼
+Google Drive: PHX Borough Council/ (Canonical Campaign Content: 01 + 02 → 03 → 04)
+        │  referenced live (never duplicated into Git)
+        ▼
+bryan-emmanuel/bryanforpxv (Campaign Technical Tooling & Future Web Content)
+```
+
+1. **`bryan-emmanuel/Synchro` (`/home/antigravity/bryan-emmanuel/Synchro`) — Upstream Persona & Decision-Framework Source**
+   - Pinned to this project because it continuously captures and evolves Bryan's authentic decision-making persona, mental models, and heuristics over time.
+   - **Where to look when developing or refining campaign philosophy & voice** (especially Drive Document `01 - Philosophy, Persona & Decision Framework` and its downstream cascade into `03 - Positions` and `04 - Public Biography`):
+     - `memory/principles/*.yaml` — Canonical graph of `proposed`, `hardened`, and `ratified` principles, including `foundationalRule`, `reasoningScope` (`narrowingConstraints` and `judgmentLatitude`), and domain `manifestations`.
+     - `memory/skills/` — Procedural decision patterns and scoped concerns hoisted from experience.
+     - `archive/.synchro/identity/ledger.jsonl` — Historical philosophy and engineering-temperament ledger entries (e.g., *Design for N, Implement for 1*, boundary encapsulation, verification discipline).
+   - **Translation guideline**: Translate Synchro's architectural/agentic framing into neighbor-scale, plainspoken municipal governance in Drive (never copy raw software jargon into voter-facing copy, and never commit campaign-specific files into `Synchro`).
+
+2. **Google Drive (`PHX Borough Council/` pinned folder in `<project_resources>`) — Canonical Campaign Content Source of Truth**
    - Holds the live 4-domain campaign document suite (`01` Philosophy & Persona + `02` Fact Base & Research → `03` Positions & Policy Framework → `04` Public Candidate Biography).
-   - **NEVER duplicate or commit Drive document prose, exported Markdown snapshots, or copied fact tables into Git.**
-   - Always inspect `<project_resources>` for the pinned Drive folder ID, list its current documents dynamically via `gdrive readonly ls <FOLDER_ID>`, and read or edit documents live via `gdocs` / `gdrive` (using scratch/temp paths outside the repo when exporting for inspection, and respecting `gdocs` Granular Safe Mode to preserve comments and anchors).
+   - **NEVER duplicate or commit Drive document prose, exported Markdown snapshots, or copied fact tables into `bryanforpxv`.**
+   - Always inspect `<project_resources>` for the pinned Drive folder ID, list current documents dynamically via `gdrive readonly ls <FOLDER_ID>`, and read or edit documents live via `gdocs` / `gdrive` (exporting only to temporary/scratch paths outside Git when inspecting, and respecting `gdocs` Granular Safe Mode to preserve comments and anchors).
 
-2. **`bryan-emmanuel/bryanforpxv` (`/home/antigravity/bryan-emmanuel/bryanforpxv`) — Technical Support & Web Repository**
+3. **`bryan-emmanuel/bryanforpxv` (`/home/antigravity/bryan-emmanuel/bryanforpxv`) — Technical Support & Web Repository**
    - Dedicated exclusively to technical campaign management support (`src/`), automation scripts, data/validation pipelines, agent configuration (`.agents/`), and future campaign web content (`web/`).
    - Keep `drive-exports/`, `tmp/`, `scratch/`, and `.env*` out of version control.
 
-3. **`bryan-emmanuel/Synchro` (`/home/antigravity/bryan-emmanuel/Synchro`) — Companion Persona System**
-   - Separate, independent repository pinned in the workspace because it captures and evolves Bryan's persona, guiding principles (`memory/principles/`), and agentic decision framework over time.
-   - Do **not** put campaign-specific files, PRs, or `.agents/environment.json` changes into `Synchro` unless the user explicitly asks to modify `Synchro` itself. Treat `Synchro` as read-only persona/principles context during campaign tasks.
+## 2. Workflow: Refining Campaign Philosophy & Content from `Synchro`
 
-## 2. Campaign Technical & Web Conventions
+When asked to refine campaign philosophy, voice, or policy framing using `Synchro`:
+1. Pull the latest upstream state of `Synchro` if needed (`git -C /home/antigravity/bryan-emmanuel/Synchro pull --ff-only`) and inspect `memory/principles/*.yaml` (checking `status`, `confidenceWeight`, `updatedAt`, `foundationalRule`, `reasoningScope`, and `manifestations`) and `memory/skills/`.
+2. Read the live Google Drive `01 - Philosophy, Persona & Decision Framework` document (and downstream `03` / `04` if checking cascade alignment) via `gdocs` / `gdrive`.
+3. Identify newly captured or sharpened heuristics in `Synchro` that enrich Bryan's governing temperament, decision rules, or constituent communication style, and propose or apply targeted, non-destructive `gdocs` updates directly to the live Drive doc(s).
+
+## 3. Campaign Technical & Web Conventions
 
 - **Local Shorthand (`PXV`, never `PHX`)**: In all public-facing web routes, metadata, SEO titles, slugs, and copy, use `PXV` (the recognized Phoenixville shorthand, as in `bryanforpxv`), never `PHX` (associated with Phoenix, AZ). Note: the pinned Drive folder itself is named `PHX Borough Council/` as an internal container name; keep public artifacts strictly `PXV` / `Phoenixville`.
 - **Verification Discipline**: Any campaign web component, structured data generator, or script that surfaces municipal statistics, dates, tax/budget figures, or policy positions must pull or validate against the live upstream Google Docs (`02` Fact Base and `03` Positions) rather than hardcoding unverified guesses.
