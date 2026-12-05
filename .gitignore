@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+.next/
+.astro/
+out/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python & scratch
+.venv/
+__pycache__/
+*.pyc
+scratch/
+tmp/
+
+# Never commit exported/duplicated Google Drive campaign documents
+drive-exports/
+*.gdoc
+
+# Logs & OS metadata
+*.log
+.DS_Store
