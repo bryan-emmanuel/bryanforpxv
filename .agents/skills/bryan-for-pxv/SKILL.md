@@ -1,6 +1,6 @@
 ---
 name: bryan-for-pxv
-description: Workspace boundaries, live Google Drive source-of-truth workflows, Synchro persona synthesis, and technical conventions for the Bryan for PXV campaign project. Use whenever working on Bryan for PXV campaign documents (such as refining the Philosophy doc), campaign management tooling, web content, research automation, or candidate persona alignment.
+description: Workspace boundaries, live Google Drive source-of-truth workflows, Synchro persona synthesis, Progressive Detail conventions, and technical standards for the Bryan for PXV campaign project. Use whenever working on Bryan for PXV campaign documents, social/print copy, campaign management tooling, web content, or candidate persona alignment.
 ---
 # Bryan for PXV — Project, Persona & Technical Workflow Skill
 
@@ -25,7 +25,7 @@ bryan-emmanuel/bryanforpxv (Campaign Technical Tooling & Future Web Content)
    - **Translation guideline**: Translate Synchro's architectural/agentic framing into neighbor-scale, plainspoken municipal governance in Drive (never copy raw software jargon into voter-facing copy, and never commit campaign-specific files into `Synchro`).
 
 2. **Google Drive (`PHX Borough Council/` pinned folder in `<project_resources>`) — Canonical Campaign Content Source of Truth**
-   - Holds the live 4-domain campaign document suite (`01` Philosophy & Persona + `02` Fact Base & Research → `03` Positions & Policy Framework → `04` Public Candidate Biography).
+   - Holds strictly the live 4-domain campaign document suite (`01` Philosophy & Persona + `02` Fact Base & Research → `03` Positions & Policy Framework → `04` Public Candidate Biography).
    - **NEVER duplicate or commit Drive document prose, exported Markdown snapshots, or copied fact tables into `bryanforpxv`.**
    - Always inspect `<project_resources>` for the pinned Drive folder ID, list current documents dynamically via `gdrive readonly ls <FOLDER_ID>`, and read or edit documents live via `gdocs` / `gdrive` (exporting only to temporary/scratch paths outside Git when inspecting, and respecting `gdocs` Granular Safe Mode to preserve comments and anchors).
 
@@ -33,12 +33,19 @@ bryan-emmanuel/bryanforpxv (Campaign Technical Tooling & Future Web Content)
    - Dedicated exclusively to technical campaign management support (`src/`), automation scripts, data/validation pipelines, agent configuration (`.agents/`), and future campaign web content (`web/`).
    - Keep `drive-exports/`, `tmp/`, `scratch/`, and `.env*` out of version control.
 
-## 2. Workflow: Refining Campaign Philosophy & Content from `Synchro`
+## 2. Core Communication & Design Pattern: Progressive Detail
 
-When asked to refine campaign philosophy, voice, or policy framing using `Synchro`:
-1. Pull the latest upstream state of `Synchro` if needed (`git -C /home/antigravity/bryan-emmanuel/Synchro pull --ff-only`) and inspect `memory/principles/*.yaml` (checking `status`, `confidenceWeight`, `updatedAt`, `foundationalRule`, `reasoningScope`, and `manifestations`) and `memory/skills/`.
-2. Read the live Google Drive `01 - Philosophy, Persona & Decision Framework` document (and downstream `03` / `04` if checking cascade alignment) via `gdocs` / `gdrive`.
-3. Identify newly captured or sharpened heuristics in `Synchro` that enrich Bryan's governing temperament, decision rules, or constituent communication style, and propose or apply targeted, non-destructive `gdocs` updates directly to the live Drive doc(s).
+Apply **Progressive Detail (progressive disclosure)** broadly across all campaign materials, social profiles, print pieces, and web interfaces:
+- Start concise at the outermost surface, then expand cleanly into richer context at each subsequent layer **without repeating identical phrasing on adjacent lines**.
+- **Brand & Naming Expansion Ladder:**
+  1. `Bryan for PXV` / `@bryanforpxv` — Yard-sign, logo mark, social handle, URL shorthand
+  2. `Bryan Emmanuel for Phoenixville` — Conversational / banner expansion
+  3. `Bryan Emmanuel for Phoenixville Borough Council` — Full civic office title (or bridged as `Bryan for PXV — Bryan Emmanuel for Borough Council` where both brand hook and office searchability sit together)
+  4. `Bryan Emmanuel — Candidate for Phoenixville Borough Council, Middle Ward` — Formal ballot, press, and disclaimer identification
+- **Policy, Social & Web Layout Expansion Ladder:**
+  1. **Headline / 1-Line Takeaway** — Direct plainspoken claim naming the neighborhood problem and Council's role
+  2. **Porch-and-Sidewalk Summary** — 3–4 conversational bullets covering lived Middle Ward context, statutory lane (Council vs. PASD/PennDOT/County), and concrete municipal action
+  3. **Packet-Level Deep Dive** — Full PA Borough Code / MPC authority, verified Census/budget figures with vintage tags, capital/grant mechanics (PENNVEST, Multimodal, CDBG, IIJA/IRA), explicit trade-offs, and open empirical questions (mirroring the five-tier biography structure in Drive Document `04`).
 
 ## 3. Campaign Technical & Web Conventions
 
