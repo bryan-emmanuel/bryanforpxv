@@ -38,9 +38,9 @@ bryan-emmanuel/bryanforpxv (Campaign Technical Tooling & Future Web Content)
 Apply **Progressive Detail (progressive disclosure)** broadly across all campaign materials, social profiles, print pieces, and web interfaces:
 - Start concise at the outermost surface, then expand cleanly into richer context at each subsequent layer **without repeating identical phrasing on adjacent lines**.
 - **Brand & Naming Expansion Ladder:**
-  1. `Bryan for PXV` / `@bryanforpxv` — Yard-sign, logo mark, social handle, URL shorthand
+  1. `Bryan Emmanuel` (durable person-first anchor for long-lived social/civic profiles like the Facebook Page) & `Bryan for PXV` / `@bryanforpxv` (campaign sign, handle, URL shorthand)
   2. `Bryan Emmanuel for Phoenixville` — Conversational / banner expansion
-  3. `Bryan Emmanuel for Phoenixville Borough Council` — Full civic office title (or bridged as `Bryan for PXV — Bryan Emmanuel for Borough Council` where both brand hook and office searchability sit together)
+  3. `Bryan Emmanuel for Phoenixville Borough Council` — Full civic office title (placed in mutable bios, cover graphics, and campaign headers rather than locked into permanent profile names)
   4. `Bryan Emmanuel — Candidate for Phoenixville Borough Council, Middle Ward` — Formal ballot, press, and disclaimer identification
 - **Policy, Social & Web Layout Expansion Ladder:**
   1. **Headline / 1-Line Takeaway** — Direct plainspoken claim naming the neighborhood problem and Council's role
