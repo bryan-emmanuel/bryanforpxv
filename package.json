@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "python3 -m http.server 8080 --directory docs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
