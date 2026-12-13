@@ -196,8 +196,63 @@ body {
    ========================================================================== */
 
 .hero {
-  padding-block: clamp(3rem, 7vw, 5.25rem) clamp(2.5rem, 5vw, 3.75rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.75rem);
   border-bottom: 1px solid var(--rule-hairline);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 17rem);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.hero-portrait {
+  margin: 0;
+  padding: 0.45rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lifted);
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: calc(var(--radius-md) - 4px);
+}
+
+@media (max-width: 720px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .hero-portrait {
+    order: -1;
+    max-width: 13.5rem;
+  }
+}
+
+.town-banner {
+  margin: 0 0 2.25rem;
+  max-width: 46rem;
+  padding: 0.45rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.town-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 577;
+  border-radius: calc(var(--radius-md) - 4px);
 }
 
 .eyebrow {
@@ -221,7 +276,7 @@ body {
 }
 
 .hero-office {
-  margin: 0.65rem 0 1.5rem;
+  margin: 0.65rem 0 1.35rem;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
@@ -231,9 +286,9 @@ body {
 }
 
 .hero-lede {
-  margin: 0 0 2rem;
+  margin: 0 0 1.85rem;
   max-width: var(--measure-reading);
-  font-size: clamp(1.08rem, 1.3vw, 1.22rem);
+  font-size: clamp(1.06rem, 1.25vw, 1.18rem);
   line-height: 1.62;
   color: var(--ink-secondary);
 }
