@@ -8,12 +8,20 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "tsc",
+    "compile": "tsc",
+    "build": "tsc && node build/cli.js render",
+    "build:site": "npm run compile --silent && node build/cli.js render",
+    "validate:site": "npm run compile --silent && node build/cli.js validate",
+    "check:site": "npm run compile --silent && node build/cli.js render --check",
+    "import:site": "npm run compile --silent && node build/cli.js import-export",
     "typecheck": "tsc --noEmit",
     "dev": "python3 -m http.server 8080 --directory docs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "typescript": "^5.7.0"
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.7.0",
+    "yaml": "^2.9.1"
   }
 }

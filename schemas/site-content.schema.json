@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bryanforpxv.com/schemas/site-content.schema.json",
+  "title": "Bryan for PXV Website Content",
+  "description": "Structured content schema for bryanforpxv.com. Managed collaboratively as YAML in Google Drive ('Site content') and published to content/site.yaml to generate docs/index.html.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "header", "hero", "snapshot", "sections", "footer"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "HTML <head> SEO and Open Graph / social sharing card metadata.",
+      "additionalProperties": false,
+      "required": ["title", "description", "canonicalUrl", "openGraph"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Browser tab and search engine <title>."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Search engine meta description."
+        },
+        "canonicalUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Canonical public URL for the page."
+        },
+        "openGraph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "description", "imageUrl", "imageAlt"],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open Graph (og:title) headline for link previews."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open Graph (og:description) summary for link previews."
+            },
+            "imageUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Absolute URL to the Open Graph / social preview image."
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Accessible alt text for the social preview image."
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "type": "object",
+      "description": "Top masthead navigation bar content.",
+      "additionalProperties": false,
+      "required": ["brandMark"],
+      "properties": {
+        "brandMark": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Upper-left civic identifier in the top header bar."
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "description": "Primary hero introduction block and candidate portrait.",
+      "additionalProperties": false,
+      "required": ["title", "office", "lede", "portrait"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary H1 candidate name or headline."
+        },
+        "office": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Italicized subtitle / civic role descriptor directly under H1."
+        },
+        "lede": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Introductory paragraph in the hero masthead."
+        },
+        "portrait": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "alt", "width", "height"],
+          "properties": {
+            "src": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Relative path under docs/ to the hero portrait image."
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Accessible alt description of the candidate portrait."
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "snapshot": {
+      "type": "array",
+      "description": "Ordered list of quick-scan candidate credential items rendered in the overlapping snapshot card.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short uppercase category label (<dt>)."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Concise factual detail (<dd>)."
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "description": "Ordered editorial sections rendered in <main> (and linked in the top nav when navLabel is provided).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "paragraphs"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "HTML anchor id for the section (e.g. 'about')."
+          },
+          "navLabel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional label shown in the top navigation bar linking to #<id>."
+          },
+          "eyebrow": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional small uppercase eyebrow above the section title."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Section H2 heading."
+          },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Ordered body paragraphs. Supports inline **bold**, *italic*, and [label](url) links.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "bullets": {
+            "type": "array",
+            "description": "Optional bulleted list rendered after paragraphs in the section.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "description": "Site footer disclaimer, optional authorship note, and navigation links.",
+      "additionalProperties": false,
+      "required": ["disclaimer", "backToTopLabel"],
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional callout note rendered in .footer-note-box above the bottom bar (supports inline **bold**, *italic*, and [label](url))."
+        },
+        "disclaimer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Campaign finance attribution / disclaimer line (e.g. 'Paid for by the candidate.')."
+        },
+        "backToTopLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Label for the #top anchor link in the footer."
+        }
+      }
+    }
+  }
+}

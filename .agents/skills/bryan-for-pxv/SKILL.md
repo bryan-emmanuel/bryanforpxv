@@ -7,19 +7,22 @@ description: Workspace boundaries, live Google Drive source-of-truth workflows, 
 ## 1. Two-Pillar Architecture & Information Flow
 
 ```
-Google Drive: PHX Borough Council/ (Canonical Campaign Content: 01 + 02 → 03 → 04)
-        │  referenced live (never duplicated into Git)
+Google Drive: PHX Borough Council/
+  ├── 01 + 02 → 03 → 04 (Internal Strategy, Fact Base, Positions & Bio Tiers — never duplicated into Git)
+  └── Site content (Collaborative YAML draft for bryanforpxv.com)
+        │  published & validated against schemas/site-content.schema.json
         ▼
-bryan-emmanuel/bryanforpxv (Campaign Technical Tooling & Future Web Content)
+bryan-emmanuel/bryanforpxv: content/site.yaml ──(npm run build:site)──▶ docs/index.html
 ```
 
-1. **Google Drive (`PHX Borough Council/` pinned folder in `<project_resources>`) — Canonical Campaign Content Source of Truth**
-   - Holds strictly the live 4-domain campaign document suite (`01` Philosophy & Persona + `02` Fact Base & Research → `03` Positions & Policy Framework → `04` Public Candidate Biography).
-   - **NEVER duplicate or commit Drive document prose, exported Markdown snapshots, or copied fact tables into `bryanforpxv`.**
-   - Always inspect `<project_resources>` for the pinned Drive folder ID, list current documents dynamically via `gdrive readonly ls <FOLDER_ID>`, and read or edit documents live via `gdocs` / `gdrive` (exporting only to temporary/scratch paths outside Git when inspecting, and respecting `gdocs` Granular Safe Mode to preserve comments and anchors).
+1. **Google Drive (`PHX Borough Council/` folder — `1dXyRpBEQSsbEnOB8HCNz8lso5Ch7Lc0-`) — Canonical Campaign Source of Truth**
+   - Holds the live 4-domain campaign document suite (`01` Philosophy & Persona + `02` Fact Base & Research → `03` Positions & Policy Framework → `04` Public Candidate Biography) **plus** `Site content` (`14iTfrPzHOuEexUyiW4ZeF2EvpEAYGDi4XoZS7wZ3wuM`), which stores a literal fenced `yaml` block matching `content/site.yaml` for collaborator review.
+   - **NEVER duplicate or commit internal Drive strategy/research documents (`01`–`04`) or copied fact tables into `bryanforpxv`.** Only `Site content` is published into `content/site.yaml`.
+   - List current documents dynamically via `gdrive readonly ls <FOLDER_ID>`, and read or edit documents live via `gdocs` / `gdrive` (exporting only to temporary/scratch paths outside Git when inspecting, and respecting `gdocs` metadata/comment preservation rules).
 
-2. **`bryan-emmanuel/bryanforpxv` (`/home/antigravity/bryan-emmanuel/bryanforpxv`) — Technical Support & Web Repository**
-   - Dedicated exclusively to technical campaign management support (`src/`), automation scripts, data/validation pipelines, agent configuration (`.agents/`), and future campaign web content (`web/`).
+2. **`bryan-emmanuel/bryanforpxv` — Website Content Schema, Generator & GitHub Pages Repository**
+   - `content/site.yaml` holds the published website copy (validated against `schemas/site-content.schema.json`), separating copy management from HTML/CSS rendering (`src/site-content.ts` → `docs/index.html`).
+   - Do not hand-edit `docs/index.html` prose directly; update `content/site.yaml` (synced from Drive `Site content`) and run `npm run build:site` (`npm run check:site` verifies sync).
    - Keep `drive-exports/`, `tmp/`, `scratch/`, and `.env*` out of version control.
 
 ## 2. Core Communication & Design Pattern: Progressive Detail
