@@ -1,6 +1,6 @@
 # Bryan for PXV — Campaign Website Content (bryanforpxv.com)
 # Canonical published content for docs/index.html, validated against schemas/site-content.schema.json.
-# Manage collaborative drafts in Google Drive ("Site content") and publish via `npm run build:site`.
+# Edit this file and run `npm run build:site` to validate and regenerate docs/index.html.
 
 meta:
   title: Bryan for PXV — Bryan Emmanuel for Phoenixville Borough Council (Middle Ward)

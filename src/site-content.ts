@@ -71,32 +71,13 @@ export const REPO_ROOT = resolve(MODULE_DIR, '..');
 export const DEFAULT_SCHEMA_PATH = resolve(REPO_ROOT, 'schemas/site-content.schema.json');
 export const DEFAULT_CONTENT_PATH = resolve(REPO_ROOT, 'content/site.yaml');
 export const DEFAULT_HTML_OUT_PATH = resolve(REPO_ROOT, 'docs/index.html');
-export const DEFAULT_DRIVE_SITE_DOC_ID = '14iTfrPzHOuEexUyiW4ZeF2EvpEAYGDi4XoZS7wZ3wuM';
 
-/**
- * Extracts a YAML document from a raw `.yaml` file, a Google Drive `.md` / `gdocs`
- * export containing a fenced ``` ... ``` code block, or a Google Drive `.txt`
- * export containing Google Docs native code-block PUA markers (\uEC03 ... \uEC02).
- */
-export function extractYamlFromText(rawText: string): string {
-  const normalized = rawText
+function normalizeYamlText(rawText: string): string {
+  return `${rawText
     .replace(/^\uFEFF/, '')
     .replace(/\r\n?/g, '\n')
-    .replace(/\u00a0/g, ' ');
-
-  let candidate = normalized;
-  const fencedMatch = normalized.match(/```(?:ya?ml)?\s*\n([\s\S]*?)\n```/i);
-  const gdocsTxtCodeMatch = normalized.match(/\uEC03([\s\S]*?)\uEC02/);
-
-  if (fencedMatch && fencedMatch[1] !== undefined) {
-    candidate = fencedMatch[1];
-  } else if (gdocsTxtCodeMatch && gdocsTxtCodeMatch[1] !== undefined) {
-    candidate = gdocsTxtCodeMatch[1];
-  }
-
-  // `gdocs readonly read` escapes leading `#` inside code blocks as `\#`.
-  const unescapedComments = candidate.replace(/^(\s*)\\#/gm, '$1#');
-  return `${unescapedComments.trim()}\n`;
+    .replace(/\u00a0/g, ' ')
+    .trim()}\n`;
 }
 
 function formatAjvErrors(errors: ErrorObject[] | null | undefined): string {
@@ -118,7 +99,7 @@ function collectPublicCopyViolations(content: SiteContent): string[] {
   const checkField = (fieldPath: string, text: string | undefined): void => {
     if (text && FORBIDDEN_PHX_REGEX.test(text)) {
       violations.push(
-        `  - ${fieldPath}: contains "PHX" (use "PXV" or "Phoenixville" in public copy per campaign conventions).`
+        `  - ${fieldPath}: contains "PHX" (use "PXV" or "Phoenixville").`
       );
     }
   };
@@ -164,14 +145,13 @@ function collectPublicCopyViolations(content: SiteContent): string[] {
 }
 
 /**
- * Parses and validates YAML text against `schemas/site-content.schema.json`
- * and campaign content conventions.
+ * Parses and validates YAML text against `schemas/site-content.schema.json`.
  */
 export function parseAndValidateSiteContent(
   rawText: string,
   schemaPath: string = DEFAULT_SCHEMA_PATH
 ): SiteContent {
-  const yamlSource = extractYamlFromText(rawText);
+  const yamlSource = normalizeYamlText(rawText);
   const parsed: unknown = parseYaml(yamlSource);
 
   const schemaJson: unknown = JSON.parse(readFileSync(schemaPath, 'utf8'));
@@ -340,7 +320,7 @@ export function renderSiteHtml(content: SiteContent): string {
 
   return [
     '<!doctype html>',
-    '<!-- Generated from content/site.yaml — edit content/site.yaml (or sync from Google Drive "Site content") and run `npm run build:site`. -->',
+    '<!-- Generated from content/site.yaml — edit content/site.yaml and run `npm run build:site`. -->',
     '<html lang="en">',
     '  <head>',
     '    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T66B8KTR"></script>',

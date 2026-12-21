@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://bryanforpxv.com/schemas/site-content.schema.json",
   "title": "Bryan for PXV Website Content",
-  "description": "Structured content schema for bryanforpxv.com. Managed collaboratively as YAML in Google Drive ('Site content') and published to content/site.yaml to generate docs/index.html.",
+  "description": "Structured content schema for bryanforpxv.com, validated against content/site.yaml to generate docs/index.html.",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "header", "hero", "snapshot", "sections", "footer"],
