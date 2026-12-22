@@ -11,16 +11,9 @@ out/
 .env.*
 !.env.example
 
-# Python & scratch
-.venv/
-__pycache__/
-*.pyc
+# Temporary files
 scratch/
 tmp/
-
-# Never commit exported/duplicated Google Drive campaign documents
-drive-exports/
-*.gdoc
 
 # Logs & OS metadata
 *.log

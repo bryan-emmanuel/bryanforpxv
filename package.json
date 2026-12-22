@@ -2,7 +2,7 @@
   "name": "bryanforpxv",
   "version": "0.1.0",
   "private": true,
-  "description": "Technical tooling, campaign management support, and web infrastructure for Bryan for PXV.",
+  "description": "Static campaign website and content generator for bryanforpxv.com.",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
@@ -13,7 +13,6 @@
     "build:site": "npm run compile --silent && node build/cli.js render",
     "validate:site": "npm run compile --silent && node build/cli.js validate",
     "check:site": "npm run compile --silent && node build/cli.js render --check",
-    "import:site": "npm run compile --silent && node build/cli.js import-export",
     "typecheck": "tsc --noEmit",
     "dev": "python3 -m http.server 8080 --directory docs"
   },

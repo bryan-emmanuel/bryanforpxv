@@ -4,16 +4,14 @@ import {
   DEFAULT_CONTENT_PATH,
   DEFAULT_HTML_OUT_PATH,
   DEFAULT_SCHEMA_PATH,
-  extractYamlFromText,
   parseAndValidateSiteContent,
   renderSiteHtml,
 } from './site-content.js';
 
 function printUsage(): void {
   console.log(`Usage:
-  node build/cli.js validate [input-yaml-or-md]
+  node build/cli.js validate [input-yaml]
   node build/cli.js render [--in <content.yaml>] [--out <docs/index.html>] [--check]
-  node build/cli.js import-export <exported-drive-doc> [--yaml-out <content/site.yaml>] [--render]
 `);
 }
 
@@ -69,30 +67,6 @@ function run(): void {
 
     writeFileSync(outPath, html, 'utf8');
     console.log(`Rendered ${outPath} from ${inPath}.`);
-    return;
-  }
-
-  if (command === 'import-export') {
-    const exportPathArg = rest[0];
-    if (!exportPathArg || exportPathArg.startsWith('--')) {
-      throw new Error('Provide the path to the exported Google Drive `Site content` file.');
-    }
-    const exportPath = resolve(exportPathArg);
-    const yamlOutPath = resolve(getFlagValue(rest, '--yaml-out') ?? DEFAULT_CONTENT_PATH);
-    const shouldRender = rest.includes('--render');
-
-    const rawExport = readFileSync(exportPath, 'utf8');
-    const extractedYaml = extractYamlFromText(rawExport);
-    const content = parseAndValidateSiteContent(extractedYaml, DEFAULT_SCHEMA_PATH);
-
-    writeFileSync(yamlOutPath, extractedYaml, 'utf8');
-    console.log(`Imported and validated YAML from ${exportPath} -> ${yamlOutPath}.`);
-
-    if (shouldRender) {
-      const html = renderSiteHtml(content);
-      writeFileSync(DEFAULT_HTML_OUT_PATH, html, 'utf8');
-      console.log(`Rendered ${DEFAULT_HTML_OUT_PATH} from ${yamlOutPath}.`);
-    }
     return;
   }
 
